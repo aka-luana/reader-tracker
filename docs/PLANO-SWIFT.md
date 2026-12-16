@@ -172,7 +172,17 @@ ReaderTracker/
   Tests/           StreakTests.swift  StatsTests.swift
 ```
 
-## 10. O que precisa ser decidido
+## 10. Decisões tomadas
+
+- **App:** Litto (referência a literatura).
+- **Mac:** sim. O Xcode ainda precisa ser instalado.
+- **Conta de desenvolvedor:** nenhuma por enquanto (app instalado pelo Xcode, expira em 7 dias). Fica para depois.
+- **iCloud:** fica para depois. O modelo já tem valores padrão em todos os campos, então não será preciso refazê-lo.
+- **iOS mínimo:** 17.
+- **Bundle id:** `com.akaluana.litto`. App Group (etapa 6): `group.com.akaluana.litto`.
+- **Progresso:** etapas 0 e 1 concluídas (projeto, CI, modelos e regras com testes).
+
+## 10.1 Decisões que ainda existiam (resolvidas acima)
 
 1. **Mac com Xcode.** Compilar, testar no simulador e instalar no iPhone exige macOS e Xcode. Este ambiente de trabalho é Linux e não compila apps de iPhone. O código pode ser escrito aqui, mas a verificação precisa de um Mac ou de um runner macOS no GitHub Actions.
 2. **Conta de desenvolvedor.** Conta gratuita instala no seu iPhone, mas o app expira a cada 7 dias. A conta paga (US$ 99 por ano) permite TestFlight, App Store, iCloud e App Group estável.

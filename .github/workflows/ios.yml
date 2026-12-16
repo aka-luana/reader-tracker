@@ -1,0 +1,27 @@
+name: iOS
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes do LittoCore
+        working-directory: ios/LittoCore
+        run: swift test
+      - name: Gerar projeto
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: Testes do app
+        working-directory: ios
+        run: |
+          xcodebuild test -project Litto.xcodeproj -scheme Litto \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            CODE_SIGNING_ALLOWED=NO

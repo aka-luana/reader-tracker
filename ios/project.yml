@@ -1,0 +1,47 @@
+name: Litto
+options:
+  bundleIdPrefix: com.akaluana
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  LittoCore:
+    path: LittoCore
+targets:
+  Litto:
+    type: application
+    platform: iOS
+    sources: [Litto]
+    dependencies:
+      - package: LittoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.akaluana.litto
+        PRODUCT_NAME: Litto
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Litto
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  LittoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [LittoTests]
+    dependencies:
+      - target: Litto
+      - package: LittoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.akaluana.litto.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Litto:
+    build:
+      targets:
+        Litto: all
+    test:
+      targets: [LittoTests]
