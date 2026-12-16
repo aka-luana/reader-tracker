@@ -1,0 +1,26 @@
+{
+ "harness": "1.1",
+ "skill": "c088a724.d82fdbbd",
+ "name": "Leitura diária",
+ "prompt": "Vários livros ao mesmo tempo, registro em cada livro, terminar com nota e estante de terminados. Um widget para me lembrar de ler um pouco todos os dias, me incentivando a registrar o que li e o quanto, se terminei e o que estou começando, para fazer uma retrospectiva no fim.",
+ "look": {
+  "level": 3,
+  "style": "Spine shelf",
+  "idea": "Quanto falta para a meta de leitura de hoje",
+  "hero": "Minutos lidos hoje",
+  "palette": "terracotta ground, cream ring and spines",
+  "type": "rounded, hero 34",
+  "archetype": "ring"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 720
+  }
+ ]
+}
